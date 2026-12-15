@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muslim Glow — Keep the ones you love close</title>
+<meta name="description" content="Muslim Glow is the prayer app that tells your story in light. Quran, prayer times, Qibla, dua, and the people you pray for. Free, no ads.">
+<meta property="og:title" content="Muslim Glow">
+<meta property="og:description" content="Pray for the ones you love, and keep them close. Free, no ads, no paywall.">
+<meta property="og:type" content="website">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    background:#ffffff; color:#1a1a1a;
+    min-height:100vh; display:flex; flex-direction:column;
+    align-items:center; justify-content:center;
+    padding:40px 24px; text-align:center;
+  }
+  .orb-wrap { position:relative; width:150px; height:150px; margin-bottom:34px; }
+  .orb {
+    position:absolute; inset:38px; border-radius:50%;
+    background: radial-gradient(circle at 50% 42%, #fff7e0 0%, #ffe3a3 42%, #f5c86b 78%, #eab354 100%);
+    box-shadow: 0 0 44px 14px rgba(245,200,107,.55), 0 0 110px 40px rgba(245,200,107,.28);
+    animation: breathe 4.5s ease-in-out infinite;
+  }
+  .heart {
+    position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    font-size:20px; color:rgba(180,120,40,.55); user-select:none;
+  }
+  @keyframes breathe {
+    0%,100% { transform:scale(1); }
+    50% { transform:scale(1.07); }
+  }
+  h1 { font-size:34px; font-weight:650; letter-spacing:-.5px; margin-bottom:12px; }
+  .line { font-size:18px; line-height:1.55; color:#444; max-width:420px; margin-bottom:8px; }
+  .free { font-size:14px; color:#8a8a8a; letter-spacing:.4px; margin-bottom:36px; }
+  .invited {
+    display:none; max-width:420px; margin:0 auto 28px; padding:16px 20px;
+    border:1px solid #f0e2c4; background:#fffaf0; border-radius:16px;
+    font-size:15.5px; line-height:1.55; color:#5a4a28;
+  }
+  .invited strong { color:#1a1a1a; }
+  .btn {
+    display:block; width:100%; max-width:340px; margin:0 auto 14px;
+    padding:17px 24px; border-radius:16px; text-decoration:none;
+    font-size:17px; font-weight:600; transition:transform .12s ease;
+  }
+  .btn:active { transform:scale(.98); }
+  .primary { background:#1a1a1a; color:#ffffff; }
+  .secondary { background:#ffffff; color:#1a1a1a; border:1.5px solid #e3e3e3; font-weight:550; }
+  .note { font-size:13.5px; color:#9a9a9a; line-height:1.6; max-width:360px; margin-top:22px; }
+  footer { margin-top:48px; font-size:12.5px; color:#b5b5b5; }
+  footer a { color:#b5b5b5; }
+</style>
+</head>
+<body>
+  <div class="orb-wrap"><div class="orb"></div><div class="heart">&#9829;</div></div>
+  <h1>Muslim Glow</h1>
+  <p class="line">Pray for the ones you love, and keep them close.<br>Your story, told in light.</p>
+  <p class="free">QURAN &middot; PRAYER TIMES &middot; QIBLA &middot; DUA &middot; FREE, NO ADS</p>
+
+  <div class="invited" id="invited"></div>
+
+  <a class="btn primary" id="mainBtn" href="#">Get Muslim Glow</a>
+  <a class="btn secondary" id="otherBtn" href="#">Other phone?</a>
+
+  <p class="note" id="note"></p>
+
+  <footer>&copy; 2026 NO 20 LLC &middot; <a href="/privacy.html">Privacy</a> &middot; <a href="/terms.html">Terms</a></footer>
+
+<script>
+  var IOS_URL = "https://testflight.apple.com/join/9haYAVxf";
+  var ANDROID_URL = "https://play.google.com/store/apps/details?id=app.rork.secvb8pzk2fxpqtwk6q8x";
+
+  var ua = navigator.userAgent || "";
+  var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var isAndroid = /Android/i.test(ua);
+
+  var params = new URLSearchParams(window.location.search);
+  var from = (params.get("from") || "").replace(/[^A-Za-z0-9_.-]/g, "").slice(0, 40);
+  var invite = (params.get("invite") || "").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 80);
+
+  // Carry the invite through Google Play's referrer where possible.
+  if (from || invite) {
+    var ref = encodeURIComponent("from=" + from + (invite ? "&invite=" + invite : ""));
+    ANDROID_URL += "&referrer=" + ref;
+  }
+
+  var mainBtn = document.getElementById("mainBtn");
+  var otherBtn = document.getElementById("otherBtn");
+  var note = document.getElementById("note");
+
+  if (isAndroid) {
+    mainBtn.textContent = "Get it on Google Play";
+    mainBtn.href = ANDROID_URL;
+    otherBtn.textContent = "On iPhone instead?";
+    otherBtn.href = IOS_URL;
+    note.textContent = "Free on Android. No ads, no paywall. A prayer is never behind a paywall.";
+  } else if (isIOS) {
+    mainBtn.textContent = "Get it for iPhone";
+    mainBtn.href = IOS_URL;
+    otherBtn.textContent = "On Android instead?";
+    otherBtn.href = ANDROID_URL;
+    note.textContent = "iPhone is in open testing through TestFlight, Apple's own testing app. Tap the button, install TestFlight if asked, then install Muslim Glow. Free, no ads.";
+  } else {
+    mainBtn.textContent = "Get it for iPhone";
+    mainBtn.href = IOS_URL;
+    otherBtn.textContent = "Get it on Google Play";
+    otherBtn.href = ANDROID_URL;
+    otherBtn.className = "btn primary";
+    note.textContent = "Open this page on your phone, or choose your phone above. Free, no ads, no paywall.";
+  }
+
+  if (from) {
+    var box = document.getElementById("invited");
+    box.style.display = "block";
+    box.innerHTML = "<strong>@" + from + "</strong> invited you to pray for each other. " +
+      "After you install, add <strong>@" + from + "</strong> to your circle, " +
+      "and your first glow can travel.";
+  }
+</script>
+</body>
+</html>
