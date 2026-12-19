@@ -71,7 +71,6 @@
 
 <script>
   var IOS_URL = "https://testflight.apple.com/join/9haYAVxf";
-  var ANDROID_URL = "https://play.google.com/store/apps/details?id=app.rork.secvb8pzk2fxpqtwk6q8x";
 
   var ua = navigator.userAgent || "";
   var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
@@ -81,35 +80,26 @@
   var from = (params.get("from") || "").replace(/[^A-Za-z0-9_.-]/g, "").slice(0, 40);
   var invite = (params.get("invite") || "").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 80);
 
-  // Carry the invite through Google Play's referrer where possible.
-  if (from || invite) {
-    var ref = encodeURIComponent("from=" + from + (invite ? "&invite=" + invite : ""));
-    ANDROID_URL += "&referrer=" + ref;
-  }
-
   var mainBtn = document.getElementById("mainBtn");
   var otherBtn = document.getElementById("otherBtn");
   var note = document.getElementById("note");
 
+  // Android is not out yet: the second button carries the words only, no link.
+  otherBtn.textContent = "Coming soon on Android";
+  otherBtn.removeAttribute("href");
+
   if (isAndroid) {
-    mainBtn.textContent = "Get it on Google Play";
-    mainBtn.href = ANDROID_URL;
-    otherBtn.textContent = "On iPhone instead?";
-    otherBtn.href = IOS_URL;
-    note.textContent = "Free on Android. No ads, no paywall. A prayer is never behind a paywall.";
+    mainBtn.textContent = "Get it for iPhone";
+    mainBtn.href = IOS_URL;
+    note.textContent = "Coming soon on Android. Free, no ads, no paywall. A prayer is never behind a paywall.";
   } else if (isIOS) {
     mainBtn.textContent = "Get it for iPhone";
     mainBtn.href = IOS_URL;
-    otherBtn.textContent = "On Android instead?";
-    otherBtn.href = ANDROID_URL;
     note.textContent = "iPhone is in open testing through TestFlight, Apple's own testing app. Tap the button, install TestFlight if asked, then install Muslim Glow. Free, no ads.";
   } else {
     mainBtn.textContent = "Get it for iPhone";
     mainBtn.href = IOS_URL;
-    otherBtn.textContent = "Get it on Google Play";
-    otherBtn.href = ANDROID_URL;
-    otherBtn.className = "btn primary";
-    note.textContent = "Open this page on your phone, or choose your phone above. Free, no ads, no paywall.";
+    note.textContent = "Open this page on your phone to get Muslim Glow. Free, no ads, no paywall.";
   }
 
   if (from) {
