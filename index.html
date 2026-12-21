@@ -70,6 +70,8 @@ footer{background:var(--dark);color:#c7cec8;padding:42px 0}footer .wrap{display:
   .feature.glowcard { background:#090e0d; border-color:#2a3430; color:#fff; }
   .feature.glowcard p { color:#c7cec8; }
   .feature.glowcard .no { color:#d8a84e; }
+  .feature .tag { display:inline-block; background:#d8a84e; color:#141414; font-size:11px; font-weight:700; letter-spacing:.08em; padding:4px 10px; border-radius:999px; margin-left:10px; vertical-align:middle; text-transform:uppercase; }
+  @media (min-width: 761px) { .feature.glowcard { grid-column: span 2; } .feature.glowcard h3 { font-size:24px; } .feature.glowcard p { font-size:16px; max-width:52ch; } }
   .hamb { display:none; background:none; border:0; cursor:pointer; padding:8px; }
   .hamb span { display:block; width:26px; height:2px; background:#fff; margin:6px 0; border-radius:2px; }
   .mpanel { display:none; background:#090e0d; border-top:2px solid #d8a84e; padding:10px 22px 26px; }
@@ -120,7 +122,7 @@ document.querySelectorAll('#mpanel a').forEach(function(a){ a.addEventListener('
 <div class="grid">
 <article class="feature"><img class="ph" src="img/desk.jpg" alt="A quiet desk in morning light, with a notebook and a phone"><span class="no">01</span><h3>Prayer times</h3><p>Accurate prayer times for your city, with the Hijri date.</p></article>
 <article class="feature"><span class="no">02</span><h3>Join in prayer</h3><p>Ask family and friends to join you at prayer time, wherever they are.</p></article>
-<article class="feature glowcard"><span class="no">03</span><h3>Send a glow</h3><p>Someone you love feels your prayer at the moment you make it.</p></article>
+<article class="feature glowcard"><span class="no">03</span><span class="tag">Only on Muslim Glow</span><h3>Send a glow</h3><p>Someone you love feels your prayer at the moment you make it.</p></article>
 <article class="feature"><img class="ph" src="img/books.jpg" alt="Islamic books on a wooden shelf"><span class="no">04</span><h3>Quran</h3><p>The Quran in Arabic, with English meanings.</p></article>
 <article class="feature"><img class="ph" src="img/compass.jpg" alt="A brass compass, close up"><span class="no">05</span><h3>Qibla compass</h3><p>The direction of prayer, wherever you are in the world.</p></article>
 <article class="feature"><span class="no">06</span><h3>Digital tasbeeh</h3><p>A simple counter for your dhikr.</p></article>
