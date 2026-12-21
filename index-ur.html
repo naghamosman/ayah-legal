@@ -179,7 +179,7 @@ document.querySelectorAll('#mpanel a').forEach(function(a){ a.addEventListener('
 <div class="row"><b>03</b><div><strong>انہیں گلو ملتا ہے</strong><span>آپ کی دعا، دنیا میں کہیں سے بھی محسوس ہوتی ہے۔</span></div></div>
 </div>
 </div>
-<aside class="card"><div class="orb" aria-hidden="true"></div><h2>Muslim Glow حاصل کریں</h2><p>آئی فون پر مفت، بغیر اشتہارات کے۔</p><form id="getform"><label>پورا نام<input type="text" id="gf-name" required autocomplete="name"></label><label>ای میل ایڈریس<input type="email" id="gf-email" required autocomplete="email"></label><label>ڈیوائس<select id="gf-device"><option value="iphone">آئی فون</option><option value="android">اینڈرائیڈ</option></select></label><button class="btn" type="submit" id="gf-btn">مجھے لنک بھیجیں</button></form><div id="gf-done" style="display:none"></div><a class="altlink" id="gf-alt" href="https://apps.apple.com/app/muslim-glow-quran-prayer-times/id6842132852">یا ابھی App Store سے حاصل کریں</a><div class="soon">اینڈرائیڈ پر جلد آ رہا ہے</div></aside>
+<aside class="card"><div class="orb" aria-hidden="true"></div><h2>خوش آمدید پیکج حاصل کریں</h2><p>آئی فون پر مفت، بغیر اشتہارات کے۔</p><form id="getform"><label>پورا نام<input type="text" id="gf-name" required autocomplete="name"></label><label>ای میل ایڈریس<input type="email" id="gf-email" required autocomplete="email"></label><label>ڈیوائس<select id="gf-device"><option value="iphone">آئی فون</option><option value="android">اینڈرائیڈ</option></select></label><button class="btn" type="submit" id="gf-btn">مجھے خوش آمدید پیکج بھیجیں</button></form><div id="gf-done" style="display:none"></div><a class="altlink" id="gf-alt" href="https://apps.apple.com/app/muslim-glow-quran-prayer-times/id6842132852">یا ابھی App Store سے حاصل کریں</a><div class="soon">اینڈرائیڈ پر جلد آ رہا ہے</div></aside>
 </div><div class="appvideo"><video autoplay muted loop playsinline poster="img/app-en.jpg"><source src="muslim-glow-launch-en.mp4" type="video/mp4"></video></div></header>
 
 <div class="stats"><div class="wrap stats-grid">
@@ -301,10 +301,10 @@ document.getElementById('getform').addEventListener('submit', async function(e){
     document.getElementById('getform').style.display = 'none';
     document.getElementById('gf-alt').style.display = 'none';
     done.style.display = 'block';
-    if (device === 'iphone') { done.innerHTML = '<p style="font-weight:700;font-size:17px">آپ کا لنک تیار ہے۔ یہ آپ کی ای میل میں بھی ہے۔</p>'; }
-    else { done.innerHTML = '<p style="font-weight:700;font-size:17px">آپ فہرست میں ہیں۔</p><p>اینڈرائیڈ آتے ہی لنک ای میل سے آئے گا۔</p>'; }
+    if (device === 'iphone') { done.innerHTML = '<p style="font-weight:700;font-size:17px">Muslim Glow میں خوش آمدید۔</p><p>آپ کا خوش آمدید پیکج آپ کی ای میل میں ہے۔</p>'; }
+    else { done.innerHTML = '<p style="font-weight:700;font-size:17px">آپ فہرست میں ہیں۔</p><p>اینڈرائیڈ آتے ہی خوش آمدید پیکج ای میل سے آئے گا۔</p>'; }
   } catch (err) {
-    btn.disabled = false; btn.textContent = 'مجھے لنک بھیجیں';
+    btn.disabled = false; btn.textContent = 'مجھے خوش آمدید پیکج بھیجیں';
     done.style.display = 'block'; done.innerHTML = '<p>کچھ غلط ہو گیا۔ دوبارہ کوشش کریں۔</p>';
   }
 });

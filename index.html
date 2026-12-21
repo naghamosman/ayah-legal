@@ -174,12 +174,12 @@ document.querySelectorAll('#mpanel a').forEach(function(a){ a.addEventListener('
 <div class="row"><b>03</b><div><strong>They receive the glow</strong><span>Your prayer, felt from anywhere in the world.</span></div></div>
 </div>
 </div>
-<aside class="card"><div class="orb" aria-hidden="true"></div><h2>Get Muslim Glow</h2><p>Free on iPhone, with no ads.</p>
+<aside class="card"><div class="orb" aria-hidden="true"></div><h2>Get your welcome package</h2><p>For people joining Muslim Glow.</p>
 <form id="getform">
 <label>Full name<input type="text" id="gf-name" required autocomplete="name"></label>
 <label>Email address<input type="email" id="gf-email" required autocomplete="email"></label>
 <label>Device<select id="gf-device"><option value="iphone">iPhone</option><option value="android">Android</option></select></label>
-<button class="btn" type="submit" id="gf-btn">Send me the link</button>
+<button class="btn" type="submit" id="gf-btn">Send my welcome package</button>
 </form>
 <div id="gf-done" style="display:none"></div>
 <a class="altlink" id="gf-alt" href="https://apps.apple.com/app/muslim-glow-quran-prayer-times/id6842132852">Or get it now on the App Store</a>
@@ -276,10 +276,10 @@ document.getElementById('getform').addEventListener('submit', async function(e){
     document.getElementById('getform').style.display = 'none';
     document.getElementById('gf-alt').style.display = 'none';
     done.style.display = 'block';
-    if (device === 'iphone') { done.innerHTML = '<p style="font-weight:700;font-size:17px">Your link is ready. It is in your email too.</p>'; }
-    else { done.innerHTML = '<p style="font-weight:700;font-size:17px">You are on the list.</p><p>The link comes by email when Android lands.</p>'; }
+    if (device === 'iphone') { done.innerHTML = '<p style="font-weight:700;font-size:17px">Welcome to Muslim Glow.</p><p>Your welcome package is in your email.</p>'; }
+    else { done.innerHTML = '<p style="font-weight:700;font-size:17px">You are on the list.</p><p>Your welcome package comes by email when Android lands.</p>'; }
   } catch (err) {
-    btn.disabled = false; btn.textContent = 'Send me the link';
+    btn.disabled = false; btn.textContent = 'Send my welcome package';
     done.style.display = 'block'; done.innerHTML = '<p>Something went wrong. Try again.</p>';
   }
 });

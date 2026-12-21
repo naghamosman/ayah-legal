@@ -178,7 +178,7 @@ document.querySelectorAll('#mpanel a').forEach(function(a){ a.addEventListener('
 <div class="row"><b>03</b><div><strong>يصلهم الجلو</strong><span>صلاتك، تُحَسّ من أي مكان في العالم.</span></div></div>
 </div>
 </div>
-<aside class="card"><div class="orb" aria-hidden="true"></div><h2>احصل على Muslim Glow</h2><p>مجاني على آيفون، وبدون إعلانات.</p><form id="getform"><label>الاسم الكامل<input type="text" id="gf-name" required autocomplete="name"></label><label>البريد الإلكتروني<input type="email" id="gf-email" required autocomplete="email"></label><label>الجهاز<select id="gf-device"><option value="iphone">آيفون</option><option value="android">أندرويد</option></select></label><button class="btn" type="submit" id="gf-btn">ابعتلي الرابط</button></form><div id="gf-done" style="display:none"></div><a class="altlink" id="gf-alt" href="https://apps.apple.com/app/muslim-glow-quran-prayer-times/id6842132852">أو احصل عليه دلوقتي من App Store</a><div class="soon">قريبا على أندرويد</div></aside>
+<aside class="card"><div class="orb" aria-hidden="true"></div><h2>احصل على حزمة الترحيب</h2><p>مجاني على آيفون، وبدون إعلانات.</p><form id="getform"><label>الاسم الكامل<input type="text" id="gf-name" required autocomplete="name"></label><label>البريد الإلكتروني<input type="email" id="gf-email" required autocomplete="email"></label><label>الجهاز<select id="gf-device"><option value="iphone">آيفون</option><option value="android">أندرويد</option></select></label><button class="btn" type="submit" id="gf-btn">ابعتلي حزمة الترحيب</button></form><div id="gf-done" style="display:none"></div><a class="altlink" id="gf-alt" href="https://apps.apple.com/app/muslim-glow-quran-prayer-times/id6842132852">أو احصل عليه دلوقتي من App Store</a><div class="soon">قريبا على أندرويد</div></aside>
 </div><div class="appvideo"><video autoplay muted loop playsinline poster="img/app-ar.jpg"><source src="muslim-glow-launch-ar.mp4" type="video/mp4"></video></div></header>
 
 <div class="stats"><div class="wrap stats-grid">
@@ -300,10 +300,10 @@ document.getElementById('getform').addEventListener('submit', async function(e){
     document.getElementById('getform').style.display = 'none';
     document.getElementById('gf-alt').style.display = 'none';
     done.style.display = 'block';
-    if (device === 'iphone') { done.innerHTML = '<p style="font-weight:700;font-size:17px">الرابط جاهز. ووصلك على الإيميل كمان.</p>'; }
-    else { done.innerHTML = '<p style="font-weight:700;font-size:17px">انت على القايمة.</p><p>الرابط هيوصلك على الإيميل أول ما أندرويد ينزل.</p>'; }
+    if (device === 'iphone') { done.innerHTML = '<p style="font-weight:700;font-size:17px">أهلًا بيك في Muslim Glow.</p><p>حزمة الترحيب وصلتك على الإيميل.</p>'; }
+    else { done.innerHTML = '<p style="font-weight:700;font-size:17px">انت على القايمة.</p><p>حزمة الترحيب هتوصلك على الإيميل أول ما أندرويد ينزل.</p>'; }
   } catch (err) {
-    btn.disabled = false; btn.textContent = 'ابعتلي الرابط';
+    btn.disabled = false; btn.textContent = 'ابعتلي حزمة الترحيب';
     done.style.display = 'block'; done.innerHTML = '<p>حصلت مشكلة. جرّب تاني.</p>';
   }
 });
