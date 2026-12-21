@@ -71,6 +71,17 @@ footer{background:var(--dark);color:#c7cec8;padding:42px 0}footer .wrap{display:
   .feature.glowcard { background:#090e0d; border-color:#2a3430; color:#fff; }
   .feature.glowcard p { color:#c7cec8; }
   .feature.glowcard .no { color:#d8a84e; }
+  .swipes { display:flex; gap:14px; overflow-x:auto; scroll-snap-type:x mandatory; padding:6px 2px 16px; scrollbar-width:none; }
+  .swipes::-webkit-scrollbar { display:none; }
+  .scard { flex:0 0 82%; scroll-snap-align:center; background:#fffdf7; color:#0f1715; border:1px solid #e8e2d2; border-radius:22px; padding:26px 24px; }
+  .scard p { font-family:"Plus Jakarta Sans"; font-size:19px; font-weight:600; line-height:1.5; margin:0; }
+  .scard .sig { margin-top:16px; }
+  .scard.born { border-color:#d8a84e; box-shadow:0 0 0 1px #d8a84e, 0 12px 34px rgba(216,168,78,.18); }
+  .scard b { color:#b4832c; font-weight:700; }
+  .sdots { display:flex; gap:7px; justify-content:center; }
+  .sdots span { width:8px; height:8px; border-radius:50%; background:#c9cfc9; transition:background .3s; }
+  .sdots span.on { background:#d8a84e; }
+  @media (min-width: 860px) { .scard { flex:1 1 0; } .swipes { overflow-x:visible; } }
   .birth { position:relative; margin:6px 0 6px 10px; padding-left:44px; }
   .birth:before { content:""; position:absolute; left:8px; top:12px; bottom:12px; width:2px; background:linear-gradient(rgba(216,168,78,.15), rgba(216,168,78,.75)); }
   .beat { position:relative; padding:22px 0; opacity:0; transform:translateY(26px); transition:opacity .8s ease, transform .8s ease; }
@@ -116,7 +127,7 @@ h1 { line-height:1.35; }
 .birth { margin:6px 10px 6px 0; padding-left:0; padding-right:44px; }
 .birth:before { left:auto; right:8px; }
 .beat .dot { left:auto; right:-45px; }
-.beat p { font-family:"IBM Plex Sans Arabic",sans-serif; line-height:1.7; }
+.scard p { font-family:"IBM Plex Sans Arabic",sans-serif; line-height:1.8; }
 
 </style>
 </head>
@@ -163,11 +174,12 @@ document.querySelectorAll('#mpanel a').forEach(function(a){ a.addEventListener('
 </div></div>
 
 <section class="story" id="story"><div class="wrap">
-<div class="birth">
-<div class="beat"><span class="dot"></span><p>كنت دايمًا أسأل نفسي: الناس بتصدقني فعلًا لما أقول لهم: "أنا بدعي لك"؟</p></div>
-<div class="beat born"><span class="dot"></span><p>ولما حد يقول لي: "أنا دعيت لك"... كنت أسأل نفسي: هو كان فين؟ ومن هنا <b>اتولد الجلو</b>.</p></div>
-<div class="beat"><span class="dot"></span><p>طب لو تقدر تسمع الدعاء ده في نفس اللحظة؟ Muslim Glow. قرّب من الناس اللي بتحبهم.</p><div class="sig">N.O.</div></div>
+<div class="swipes">
+<div class="scard"><p>كنت دايمًا أسأل نفسي: الناس بتصدقني فعلًا لما أقول لهم: "أنا بدعي لك"؟</p></div>
+<div class="scard born"><p>ولما حد يقول لي: "أنا دعيت لك"... كنت أسأل نفسي: هو كان فين؟ ومن هنا <b>اتولد الجلو</b>.</p></div>
+<div class="scard"><p>طب لو تقدر تسمع الدعاء ده في نفس اللحظة؟ Muslim Glow. قرّب من الناس اللي بتحبهم.</p><div class="sig">N.O.</div></div>
 </div>
+<div class="sdots"><span class="on"></span><span></span><span></span></div>
 </div></section>
 
 <section><div class="wrap">
@@ -207,6 +219,9 @@ document.querySelectorAll('#mpanel a').forEach(function(a){ a.addEventListener('
 <script>
 var bio = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('on'); bio.unobserve(e.target); } }); }, { threshold: .35 });
 document.querySelectorAll('.beat').forEach(function(b){ bio.observe(b); });
+</script>
+<script>
+(function(){ var sw = document.querySelector('.swipes'); if(!sw) return; var dots = document.querySelectorAll('.sdots span'); sw.addEventListener('scroll', function(){ var i = Math.round(sw.scrollLeft / (sw.firstElementChild.offsetWidth + 14)); if(document.dir === 'rtl') i = dots.length - 1 - Math.abs(i); dots.forEach(function(d, j){ d.classList.toggle('on', j === i); }); }, { passive: true }); })();
 </script>
 </body>
 </html>
