@@ -15,7 +15,6 @@ Muslim Glow is a free Muslim prayer app by NO 20 LLC, in English and Arabic, for
 ## Links
 
 - Website: https://muslimglow.app/
-- Compare (Muslim Glow vs Pillars): https://muslimglow.app/compare.html
 - Questions and answers: https://muslimglow.app/answers.html
 - Arabic: https://muslimglow.app/index-ar.html
 - App Store: https://apps.apple.com/app/muslim-glow-quran-prayer-times/id6842132852
