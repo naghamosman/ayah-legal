@@ -70,10 +70,29 @@ footer{background:var(--dark);color:#c7cec8;padding:42px 0}footer .wrap{display:
   .feature.glowcard { background:#090e0d; border-color:#2a3430; color:#fff; }
   .feature.glowcard p { color:#c7cec8; }
   .feature.glowcard .no { color:#d8a84e; }
+  .hamb { display:none; background:none; border:0; cursor:pointer; padding:8px; }
+  .hamb span { display:block; width:26px; height:2px; background:#fff; margin:6px 0; border-radius:2px; }
+  .mpanel { display:none; background:#090e0d; border-top:2px solid #d8a84e; padding:10px 22px 26px; }
+  .mpanel.open { display:block; }
+  .mpanel a.mlink { display:block; color:#fff; text-decoration:none; font-size:19px; padding:15px 0; border-bottom:1px solid #22302b; }
+  .mpanel a.mget { display:block; margin-top:20px; background:#d8a84e; color:#141414; text-align:center; font-weight:700; font-size:17px; padding:16px; border-radius:12px; text-decoration:none; }
+  @media (max-width: 760px) { .navlinks { display:none; } .hamb { display:block; } }
 </style>
 </head>
 <body>
-<nav><div class="wrap navin"><a class="brand" href="#"><i>✦</i>Muslim Glow</a><div class="links"><a href="#features">What it does</a><a href="#story">Story</a><a href="#questions">Questions</a><a href="index-ar.html">عربي</a><a class="get" href="https://apps.apple.com/app/muslim-glow-quran-prayer-times/id6842132852">Get the App</a></div></div></nav>
+<nav><div class="wrap navin"><a class="brand" href="#"><i>✦</i>Muslim Glow</a><div class="links"><a href="#features">What it does</a><a href="#story">Story</a><a href="#questions">Questions</a><a href="index-ar.html">عربي</a><a class="get" href="https://apps.apple.com/app/muslim-glow-quran-prayer-times/id6842132852">Get the App</a></div><button class="hamb" id="hambBtn" aria-label="Menu"><span></span><span></span><span></span></button></div></nav>
+<div class="mpanel" id="mpanel">
+<a class="mlink" href="#features">What it does</a>
+<a class="mlink" href="#story">Story</a>
+<a class="mlink" href="#questions">Questions</a>
+<a class="mlink" href="compare.html">Compare</a>
+<a class="mlink" href="index-ar.html">عربي</a>
+<a class="mget" href="https://apps.apple.com/app/muslim-glow-quran-prayer-times/id6842132852">Get the App</a>
+</div>
+<script>
+document.getElementById('hambBtn').addEventListener('click', function(){ document.getElementById('mpanel').classList.toggle('open'); });
+document.querySelectorAll('#mpanel a').forEach(function(a){ a.addEventListener('click', function(){ document.getElementById('mpanel').classList.remove('open'); }); });
+</script>
 
 <header class="hero"><div class="wrap hero-grid">
 <div>
