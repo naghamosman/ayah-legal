@@ -70,12 +70,7 @@ footer{background:var(--dark);color:#c7cec8;padding:42px 0}footer .wrap{display:
   .feature img.ph { width:100%; height:210px; object-fit:cover; border-radius:14px; display:block; margin-bottom:14px; }
   .feature.glowcard { background:#090e0d; border-color:#2a3430; color:#fff; }
   .feature.glowcard p { color:#c7cec8; }
-  .feature.glowcard .no { color:#d8a84e; }
-  .card form { text-align:left; margin-top:6px; }
-  .card label { display:block; font-size:13px; font-weight:600; color:#25322e; margin:13px 0 5px; }
-  .card input, .card select { width:100%; height:44px; border:1px solid #d8ddd8; border-radius:12px; padding:0 13px; font-size:14.5px; font-family:inherit; background:#fff; color:#0f1715; }
-  .card button.btn { width:100%; margin-top:17px; border:none; cursor:pointer; font-family:inherit; }
-  .card .altlink { display:inline-block; margin-top:13px; color:#0d5c46; font-weight:600; font-size:14px; }
+  .feature.glowcard .no { color:#d8a84e; }.card .altlink { display:inline-block; margin-top:13px; color:#0d5c46; font-weight:600; font-size:14px; }
   .swipes { display:flex; gap:14px; overflow-x:auto; scroll-snap-type:x mandatory; padding:6px 2px 16px; scrollbar-width:none; }
   .swipes::-webkit-scrollbar { display:none; }
   .scard { flex:0 0 82%; scroll-snap-align:center; background:#fffdf7; color:#0f1715; border:1px solid #e8e2d2; border-radius:22px; padding:26px 24px; }
@@ -152,16 +147,7 @@ document.querySelectorAll('#mpanel a').forEach(function(a){ a.addEventListener('
 <div class="row"><b>03</b><div><strong>They receive the glow</strong><span>Your prayer, felt from anywhere in the world.</span></div></div>
 </div>
 </div>
-<aside class="card"><div class="orb" aria-hidden="true"></div><h2>Get Muslim Glow</h2><p>Free on iPhone, with no ads.</p>
-<form id="getform">
-<label>Full name<input type="text" id="gf-name" required autocomplete="name"></label>
-<label>Email address<input type="email" id="gf-email" required autocomplete="email"></label>
-<label>Device<select id="gf-device"><option value="iphone">iPhone</option><option value="android">Android</option></select></label>
-<button class="btn" type="submit" id="gf-btn">Send me the link</button>
-</form>
-<div id="gf-done" style="display:none"></div>
-<a class="altlink" href="https://apps.apple.com/app/muslim-glow-quran-prayer-times/id6842132852">Or get it now on the App Store</a>
-<div class="soon">Coming soon on Android</div></aside>
+<aside class="card"><div class="orb" aria-hidden="true"></div><h2>Get Muslim Glow</h2><p>Free on iPhone, with no ads.</p><a class="btn" href="https://apps.apple.com/app/muslim-glow-quran-prayer-times/id6842132852">Download on the App Store</a><div class="soon">Coming soon on Android</div></aside>
 </div></header>
 
 <div class="stats"><div class="wrap stats-grid">
@@ -234,26 +220,6 @@ document.querySelectorAll('.beat').forEach(function(b){ bio.observe(b); });
 <script>
 (function(){ var sw = document.querySelector('.swipes'); if(!sw) return; var dots = document.querySelectorAll('.sdots span'); sw.addEventListener('scroll', function(){ var i = Math.round(sw.scrollLeft / (sw.firstElementChild.offsetWidth + 14)); if(document.dir === 'rtl') i = dots.length - 1 - Math.abs(i); dots.forEach(function(d, j){ d.classList.toggle('on', j === i); }); }, { passive: true }); })();
 </script>
-<script>
-var SB_URL = "SB_URL_PLACEHOLDER", SB_KEY = "SB_KEY_PLACEHOLDER";
-document.getElementById('getform').addEventListener('submit', async function(e){
-  e.preventDefault();
-  var btn = document.getElementById('gf-btn'), done = document.getElementById('gf-done');
-  btn.disabled = true; btn.textContent = 'Sending…';
-  var device = document.getElementById('gf-device').value;
-  var body = { name: document.getElementById('gf-name').value.trim(), email: document.getElementById('gf-email').value.trim(), device: device };
-  try {
-    var r = await fetch(SB_URL + '/rest/v1/site_interest', { method: 'POST', headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' }, body: JSON.stringify(body) });
-    if (!r.ok) throw new Error('bad');
-    document.getElementById('getform').style.display = 'none';
-    done.style.display = 'block';
-    if (device === 'iphone') { done.innerHTML = '<p style="font-weight:700;font-size:17px">Your link is ready.</p><a class="btn" href="https://apps.apple.com/app/muslim-glow-quran-prayer-times/id6842132852">Download on the App Store</a>'; }
-    else { done.innerHTML = '<p style="font-weight:700;font-size:17px">You are on the list.</p><p>Android is coming soon. The link comes to your email when it lands.</p>'; }
-  } catch (err) {
-    btn.disabled = false; btn.textContent = 'Send me the link';
-    done.style.display = 'block'; done.innerHTML = '<p>Something went wrong. Try again.</p>';
-  }
-});
-</script>
+
 </body>
 </html>
