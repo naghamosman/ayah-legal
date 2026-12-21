@@ -76,7 +76,11 @@
 <style>
 /* exact-card pass: the end card has no border box and badges side by side */
 main{border:none}
-.cardline{font-size:clamp(27px,7.2vw,34px);line-height:1.35}
+.cardline{font-size:clamp(36px,9vw,48px);line-height:1.35}
+.orb{width:104px;height:104px;margin:4px auto 24px;border-radius:50%;background:radial-gradient(circle at 50% 42%, #fff3c4 0%, #ffd968 26%, #e8a91c 52%, rgba(232,169,28,.28) 74%, rgba(232,169,28,0) 78%);box-shadow:0 0 60px 18px rgba(232,169,28,.32);animation:breathe 4.2s ease-in-out infinite alternate}
+@keyframes breathe{from{transform:scale(1);filter:brightness(1)}to{transform:scale(1.07);filter:brightness(1.13)}}
+@media (prefers-reduced-motion: reduce){.orb{animation:none}}
+.story p{color:#3d372a;font-size:17.5px;line-height:1.9;max-width:540px;margin:0 auto 14px}
 .cardget{font-size:clamp(25px,6.6vw,32px);line-height:1.35}
 @media (max-width:560px){
   body{padding:20px 14px 48px}
@@ -96,7 +100,16 @@ main{border:none}
     <a href="index.html" class="here">الرئيسية</a> · <a href="contact.html">تواصل</a>
   </nav>
 
+  <div class="orb" aria-hidden="true"></div>
   <p class="cardline">قرّب من الناس اللي بتحبهم</p>
+  <div class="story">
+  <p>كنت دايمًا أسأل نفسي: الناس بتصدقني فعلًا لما أقول لهم: "أنا بدعي لك"؟<br>
+  ولما حد يقول لي: "أنا دعيت لك"... كنت أسأل نفسي: هو كان فين؟<br>
+  ومن هنا اتولد الجلو.<br>
+  طب لو تقدر تسمع الدعاء ده في نفس اللحظة؟<br>
+  Muslim Glow. قرّب من الناس اللي بتحبهم.</p>
+  <p><strong>Nagham O</strong></p>
+  </div>
   <p class="cardsub">أوقات الصلاة والقرآن وبوصلة القبلة — وجلو ترسله لمن تحب. مجاني، وبدون إعلانات.</p>
   <p class="cardget">Muslim Glow</p>
   <div class="badges" id="get">
@@ -142,14 +155,6 @@ main{border:none}
   </div>
 
   <div class="rule"></div>
-
-  <h2>كيف بدأت الحكاية</h2>
-  <p>كنت دايمًا أسأل نفسي: الناس بتصدقني فعلًا لما أقول لهم: "أنا بدعي لك"؟<br>
-  ولما حد يقول لي: "أنا دعيت لك"... كنت أسأل نفسي: هو كان فين؟<br>
-  ومن هنا اتولد الجلو.<br>
-  طب لو تقدر تسمع الدعاء ده في نفس اللحظة؟<br>
-  Muslim Glow. قرّب من الناس اللي بتحبهم.</p>
-  <p><strong>Nagham O، مؤسسة تطبيق Muslim Glow</strong></p>
 
   <footer>
     <div>© 2026 NO 20 LLC</div>
