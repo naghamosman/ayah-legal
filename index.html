@@ -49,6 +49,8 @@ nav{background:var(--dark);color:#fff;position:sticky;top:0;z-index:5}.navin{dis
 .hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:center}
   .hero-photo { height:min(44vh, 430px); overflow:hidden; margin-bottom:52px; }
   .hero-photo img { width:100%; height:100%; object-fit:cover; object-position:center 42%; display:block; }
+  .appvideo { max-width:340px; margin:54px auto 0; border-radius:28px; overflow:hidden; box-shadow:0 28px 70px rgba(0,0,0,.45); }
+  .appvideo video { width:100%; display:block; }
 .eyebrow{font-family:"IBM Plex Mono";letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-size:13px}
 h1,h2,h3{font-family:"Plus Jakarta Sans";line-height:1.08;margin:0}h1{font-size:clamp(36px,3.9vw,57px);letter-spacing:-.025em;line-height:1.08;margin:18px 0 22px}
 .lede{font-size:16px;color:#d8ddd8;max-width:600px;margin:0 0 34px}
@@ -182,7 +184,7 @@ document.querySelectorAll('#mpanel a').forEach(function(a){ a.addEventListener('
 <div id="gf-done" style="display:none"></div>
 <a class="altlink" id="gf-alt" href="https://apps.apple.com/app/muslim-glow-quran-prayer-times/id6842132852">Or get it now on the App Store</a>
 <div class="soon">Coming soon on Android</div></aside>
-</div></header>
+</div><div class="appvideo"><video autoplay muted loop playsinline poster="img/app-en.jpg"><source src="muslim-glow-launch-en.mp4" type="video/mp4"></video></div></header>
 
 <div class="stats"><div class="wrap stats-grid">
 <div class="stat"><strong data-count="5" data-dec="1">5.0</strong><span>On the App Store</span></div>
