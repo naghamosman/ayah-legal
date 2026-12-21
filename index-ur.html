@@ -147,13 +147,7 @@ h1 { line-height:1.35; }
 <style>body{font-family:"Noto Naskh Arabic","IBM Plex Sans Arabic",serif}h1,h2,h3{font-family:"Noto Nastaliq Urdu","Noto Naskh Arabic",serif;line-height:2}.eyebrow{font-family:"Noto Naskh Arabic",sans-serif;letter-spacing:0}.row strong{font-family:"Noto Nastaliq Urdu",serif}</style>
 </head>
 <body>
-<nav><div class="wrap navin"><div class="langwrap"><button class="langbtn" id="langBtn">اردو ▾</button><div class="langmenu" id="langMenu"><a href="index.html">English</a><a href="index-ar.html">العربية</a><a class="cur" href="#">اردو</a><a href="index-az.html">Azərbaycan</a><a href="index-uz.html">O‘zbek</a><a href="index-tr.html">Türkçe</a><a href="index-fa.html">فارسی</a><a href="index-ru.html">Русский</a><a href="index-sw.html">Kiswahili</a><a href="index-id.html">Indonesia</a><a href="index-ms.html">Melayu</a><a href="index-fr.html">Français</a><a href="index-ha.html">Hausa</a></div></div><a class="brand" href="#"><i>✦</i>Muslim Glow</a><div class="links"><a href="contact.html">رابطہ</a><a href="privacy.html">رازداری</a><a href="index.html">English</a><a class="get" href="https://apps.apple.com/app/muslim-glow-quran-prayer-times/id6842132852">Get the App</a></div><button class="hamb" id="hambBtn" aria-label="Menu"><span></span><span></span><span></span></button></div></nav>
-<script>
-document.getElementById('langBtn').addEventListener('click', function(e){ e.stopPropagation(); document.getElementById('langMenu').classList.toggle('open'); });
-document.addEventListener('click', function(){ document.getElementById('langMenu').classList.remove('open'); });
-</script>
-
-<div class="mpanel" id="mpanel">
+<nav><div class="wrap navin"><div class="langwrap"><button class="langbtn" id="langBtn">اردو ▾</button><div class="langmenu" id="langMenu"><a href="index.html">English</a><a href="index-ar.html">العربية</a><a class="cur" href="#">اردو</a><a href="index-az.html">Azərbaycan</a><a href="index-uz.html">O‘zbek</a><a href="index-tr.html">Türkçe</a><a href="index-fa.html">فارسی</a><a href="index-ru.html">Русский</a><a href="index-sw.html">Kiswahili</a><a href="index-id.html">Indonesia</a><a href="index-ms.html">Melayu</a><a href="index-fr.html">Français</a><a href="index-ha.html">Hausa</a></div></div><a class="brand" href="#"><i>✦</i>Muslim Glow</a><div class="links"><a href="contact.html">رابطہ</a><a href="privacy.html">رازداری</a><a href="index.html">English</a><a class="get" href="https://apps.apple.com/app/muslim-glow-quran-prayer-times/id6842132852">Get the App</a></div><button class="hamb" id="hambBtn" aria-label="Menu"><span></span><span></span><span></span></button></div><div class="mpanel" id="mpanel">
 <a class="mlink" href="#how">یہ کیسے کام کرتا ہے</a>
 <a class="mlink" href="#story">کہانی</a>
 <a class="mlink" href="#questions">سوالات</a>
@@ -162,6 +156,12 @@ document.addEventListener('click', function(){ document.getElementById('langMenu
 <a class="mlink" href="index.html">English</a>
 <a class="mget" href="https://apps.apple.com/app/muslim-glow-quran-prayer-times/id6842132852">Get the App</a>
 </div>
+</nav>
+<script>
+document.getElementById('langBtn').addEventListener('click', function(e){ e.stopPropagation(); document.getElementById('langMenu').classList.toggle('open'); });
+document.addEventListener('click', function(){ document.getElementById('langMenu').classList.remove('open'); });
+</script>
+
 <script>
 document.getElementById('hambBtn').addEventListener('click', function(){ document.getElementById('mpanel').classList.toggle('open'); });
 document.querySelectorAll('#mpanel a').forEach(function(a){ a.addEventListener('click', function(){ document.getElementById('mpanel').classList.remove('open'); }); });

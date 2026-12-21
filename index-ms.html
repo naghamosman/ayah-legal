@@ -143,13 +143,7 @@ footer{background:var(--dark);color:#c7cec8;padding:42px 0}footer .wrap{display:
 </style>
 </head>
 <body>
-<nav><div class="wrap navin"><div class="langwrap"><button class="langbtn" id="langBtn">MS ▾</button><div class="langmenu" id="langMenu"><a href="index.html">English</a><a href="index-ar.html">العربية</a><a href="index-ur.html">اردو</a><a href="index-az.html">Azərbaycan</a><a href="index-uz.html">O‘zbek</a><a href="index-tr.html">Türkçe</a><a href="index-fa.html">فارسی</a><a href="index-ru.html">Русский</a><a href="index-sw.html">Kiswahili</a><a href="index-id.html">Indonesia</a><a class="cur" href="#">Melayu</a><a href="index-fr.html">Français</a><a href="index-ha.html">Hausa</a></div></div><a class="brand" href="#"><i>✦</i>Muslim Glow</a><div class="links"><a href="#features">Apa yang dilakukannya</a><a href="#story">Kisah</a><a href="#questions">Soalan</a><a class="get" href="https://apps.apple.com/app/muslim-glow-quran-prayer-times/id6842132852">Dapatkan Aplikasi</a></div><button class="hamb" id="hambBtn" aria-label="Menu"><span></span><span></span><span></span></button></div></nav>
-<script>
-document.getElementById('langBtn').addEventListener('click', function(e){ e.stopPropagation(); document.getElementById('langMenu').classList.toggle('open'); });
-document.addEventListener('click', function(){ document.getElementById('langMenu').classList.remove('open'); });
-</script>
-
-<div class="mpanel" id="mpanel">
+<nav><div class="wrap navin"><div class="langwrap"><button class="langbtn" id="langBtn">MS ▾</button><div class="langmenu" id="langMenu"><a href="index.html">English</a><a href="index-ar.html">العربية</a><a href="index-ur.html">اردو</a><a href="index-az.html">Azərbaycan</a><a href="index-uz.html">O‘zbek</a><a href="index-tr.html">Türkçe</a><a href="index-fa.html">فارسی</a><a href="index-ru.html">Русский</a><a href="index-sw.html">Kiswahili</a><a href="index-id.html">Indonesia</a><a class="cur" href="#">Melayu</a><a href="index-fr.html">Français</a><a href="index-ha.html">Hausa</a></div></div><a class="brand" href="#"><i>✦</i>Muslim Glow</a><div class="links"><a href="#features">Apa yang dilakukannya</a><a href="#story">Kisah</a><a href="#questions">Soalan</a><a class="get" href="https://apps.apple.com/app/muslim-glow-quran-prayer-times/id6842132852">Dapatkan Aplikasi</a></div><button class="hamb" id="hambBtn" aria-label="Menu"><span></span><span></span><span></span></button></div><div class="mpanel" id="mpanel">
 <a class="mlink" href="#features">Apa yang dilakukannya</a>
 <a class="mlink" href="#story">Kisah</a>
 <a class="mlink" href="#questions">Soalan</a>
@@ -157,6 +151,12 @@ document.addEventListener('click', function(){ document.getElementById('langMenu
 <a class="mlink" href="privacy.html">Privasi</a>
 <a class="mget" href="https://apps.apple.com/app/muslim-glow-quran-prayer-times/id6842132852">Dapatkan Aplikasi</a>
 </div>
+</nav>
+<script>
+document.getElementById('langBtn').addEventListener('click', function(e){ e.stopPropagation(); document.getElementById('langMenu').classList.toggle('open'); });
+document.addEventListener('click', function(){ document.getElementById('langMenu').classList.remove('open'); });
+</script>
+
 <script>
 document.getElementById('hambBtn').addEventListener('click', function(){ document.getElementById('mpanel').classList.toggle('open'); });
 document.querySelectorAll('#mpanel a').forEach(function(a){ a.addEventListener('click', function(){ document.getElementById('mpanel').classList.remove('open'); }); });
