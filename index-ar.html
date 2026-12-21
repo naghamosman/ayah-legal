@@ -71,6 +71,15 @@ footer{background:var(--dark);color:#c7cec8;padding:42px 0}footer .wrap{display:
   .feature.glowcard { background:#090e0d; border-color:#2a3430; color:#fff; }
   .feature.glowcard p { color:#c7cec8; }
   .feature.glowcard .no { color:#d8a84e; }
+  .vlabel { font-family:"IBM Plex Mono", monospace; letter-spacing:.14em; text-transform:uppercase; color:#b89b4e; font-size:12.5px; margin-bottom:18px; }
+  .vsearch { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+  .vsearch input { height:48px; border-radius:999px; border:1px solid #3a3f3a; background:#141714; color:#f3ead2; padding:0 20px; font-size:16px; font-family:inherit; width:min(320px, 78vw); }
+  .vsearch button { height:48px; border-radius:999px; border:none; background:#d8a84e; color:#171a17; font-weight:700; padding:0 26px; font-size:15.5px; cursor:pointer; font-family:inherit; }
+  .vchips { margin-top:14px; color:#9aa39c; font-size:13.5px; }
+  .chip { background:none; border:1px solid #3a3f3a; color:#e8e2d2; border-radius:999px; padding:6px 14px; margin:0 3px; cursor:pointer; font-family:inherit; font-size:13.5px; }
+  .vdisplay { margin-top:32px; min-height:158px; }
+  .vnum { font-family:"Plus Jakarta Sans"; font-size:64px; font-weight:800; color:#d8a84e; line-height:1; }
+  .vmsg { color:#e8e2d2; min-height:22px; margin-top:6px; }
   .swipes { display:flex; gap:14px; overflow-x:auto; scroll-snap-type:x mandatory; padding:6px 2px 16px; scrollbar-width:none; }
   .swipes::-webkit-scrollbar { display:none; }
   .scard { flex:0 0 82%; scroll-snap-align:center; background:#fffdf7; color:#0f1715; border:1px solid #e8e2d2; border-radius:22px; padding:26px 24px; }
@@ -173,6 +182,8 @@ document.querySelectorAll('#mpanel a').forEach(function(a){ a.addEventListener('
 <div class="stat"><strong data-count="0">0</strong><span>كاميرا · فيديو · نص</span></div>
 </div></div>
 
+<section class="vband"><div class="wrap"><div class="vlabel">ابحث في القرآن</div><div class="vsearch"><input id="q" type="text" placeholder="مريم" aria-label="ابحث في القرآن"><button id="qbtn" type="button">ابحث</button></div><div class="vchips">مواضيع: <button class="chip" data-theme="patience">الصبر</button> <button class="chip" data-theme="ease">اليسر</button> <button class="chip" data-theme="rest">الطمأنينة</button></div><div class="vdisplay"><div class="vnum" id="vnum">114</div><div class="var" id="vname" lang="ar" dir="rtl">القرآن</div><div class="ven" id="vsub">114 سورة</div></div><div class="vmsg" id="vmsg"></div></div></section>
+
 <section class="story" id="story"><div class="wrap">
 <div class="swipes">
 <div class="scard"><p>كنت دايمًا أسأل نفسي: الناس بتصدقني فعلًا لما أقول لهم: "أنا بدعي لك"؟</p></div>
@@ -234,6 +245,30 @@ document.querySelectorAll('.beat').forEach(function(b){ bio.observe(b); });
   var io = new IntersectionObserver(function(entries){ entries.forEach(function(en){ if (en.isIntersecting) { run(en.target); io.unobserve(en.target); } }); }, { threshold: 0.4 });
   els.forEach(function(el){ io.observe(el); });
 })();
+</script>
+<script>
+var SURAHS = [[1, "Al-Fatiha", "الفاتحة"], [2, "Al-Baqarah", "البقرة"], [3, "Aal-e-Imran", "آل عمران"], [4, "An-Nisa", "النساء"], [5, "Al-Ma'idah", "المائدة"], [6, "Al-An'am", "الأنعام"], [7, "Al-A'raf", "الأعراف"], [8, "Al-Anfal", "الأنفال"], [9, "At-Tawbah", "التوبة"], [10, "Yunus", "يونس"], [11, "Hud", "هود"], [12, "Yusuf", "يوسف"], [13, "Ar-Ra'd", "الرعد"], [14, "Ibrahim", "إبراهيم"], [15, "Al-Hijr", "الحجر"], [16, "An-Nahl", "النحل"], [17, "Al-Isra", "الإسراء"], [18, "Al-Kahf", "الكهف"], [19, "Maryam", "مريم"], [20, "Taha", "طه"], [21, "Al-Anbiya", "الأنبياء"], [22, "Al-Hajj", "الحج"], [23, "Al-Mu'minun", "المؤمنون"], [24, "An-Nur", "النور"], [25, "Al-Furqan", "الفرقان"], [26, "Ash-Shu'ara", "الشعراء"], [27, "An-Naml", "النمل"], [28, "Al-Qasas", "القصص"], [29, "Al-Ankabut", "العنكبوت"], [30, "Ar-Rum", "الروم"], [31, "Luqman", "لقمان"], [32, "As-Sajdah", "السجدة"], [33, "Al-Ahzab", "الأحزاب"], [34, "Saba", "سبأ"], [35, "Fatir", "فاطر"], [36, "Ya-Sin", "يس"], [37, "As-Saffat", "الصافات"], [38, "Sad", "ص"], [39, "Az-Zumar", "الزمر"], [40, "Ghafir", "غافر"], [41, "Fussilat", "فصلت"], [42, "Ash-Shura", "الشورى"], [43, "Az-Zukhruf", "الزخرف"], [44, "Ad-Dukhan", "الدخان"], [45, "Al-Jathiyah", "الجاثية"], [46, "Al-Ahqaf", "الأحقاف"], [47, "Muhammad", "محمد"], [48, "Al-Fath", "الفتح"], [49, "Al-Hujurat", "الحجرات"], [50, "Qaf", "ق"], [51, "Adh-Dhariyat", "الذاريات"], [52, "At-Tur", "الطور"], [53, "An-Najm", "النجم"], [54, "Al-Qamar", "القمر"], [55, "Ar-Rahman", "الرحمن"], [56, "Al-Waqi'ah", "الواقعة"], [57, "Al-Hadid", "الحديد"], [58, "Al-Mujadila", "المجادلة"], [59, "Al-Hashr", "الحشر"], [60, "Al-Mumtahanah", "الممتحنة"], [61, "As-Saff", "الصف"], [62, "Al-Jumu'ah", "الجمعة"], [63, "Al-Munafiqun", "المنافقون"], [64, "At-Taghabun", "التغابن"], [65, "At-Talaq", "الطلاق"], [66, "At-Tahrim", "التحريم"], [67, "Al-Mulk", "الملك"], [68, "Al-Qalam", "القلم"], [69, "Al-Haqqah", "الحاقة"], [70, "Al-Ma'arij", "المعارج"], [71, "Nuh", "نوح"], [72, "Al-Jinn", "الجن"], [73, "Al-Muzzammil", "المزمل"], [74, "Al-Muddaththir", "المدثر"], [75, "Al-Qiyamah", "القيامة"], [76, "Al-Insan", "الإنسان"], [77, "Al-Mursalat", "المرسلات"], [78, "An-Naba", "النبأ"], [79, "An-Nazi'at", "النازعات"], [80, "Abasa", "عبس"], [81, "At-Takwir", "التكوير"], [82, "Al-Infitar", "الانفطار"], [83, "Al-Mutaffifin", "المطففين"], [84, "Al-Inshiqaq", "الانشقاق"], [85, "Al-Buruj", "البروج"], [86, "At-Tariq", "الطارق"], [87, "Al-A'la", "الأعلى"], [88, "Al-Ghashiyah", "الغاشية"], [89, "Al-Fajr", "الفجر"], [90, "Al-Balad", "البلد"], [91, "Ash-Shams", "الشمس"], [92, "Al-Layl", "الليل"], [93, "Ad-Duha", "الضحى"], [94, "Ash-Sharh", "الشرح"], [95, "At-Tin", "التين"], [96, "Al-Alaq", "العلق"], [97, "Al-Qadr", "القدر"], [98, "Al-Bayyinah", "البينة"], [99, "Az-Zalzalah", "الزلزلة"], [100, "Al-Adiyat", "العاديات"], [101, "Al-Qari'ah", "القارعة"], [102, "At-Takathur", "التكاثر"], [103, "Al-Asr", "العصر"], [104, "Al-Humazah", "الهمزة"], [105, "Al-Fil", "الفيل"], [106, "Quraysh", "قريش"], [107, "Al-Ma'un", "الماعون"], [108, "Al-Kawthar", "الكوثر"], [109, "Al-Kafirun", "الكافرون"], [110, "An-Nasr", "النصر"], [111, "Al-Masad", "المسد"], [112, "Al-Ikhlas", "الإخلاص"], [113, "Al-Falaq", "الفلق"], [114, "An-Nas", "الناس"]];
+var THEMES = { patience: 2, ease: 94, hardship: 94, rest: 13, heart: 13, hearts: 13 };
+var vnum = document.getElementById('vnum'), vname = document.getElementById('vname'), vsub = document.getElementById('vsub'), vmsg = document.getElementById('vmsg'), spinning = false;
+function showSurah(s){ vnum.textContent = s[0]; vname.textContent = s[2]; vsub.textContent = 'Surah ' + s[1]; }
+function spinTo(target){ if (spinning) return; spinning = true; vmsg.textContent = ''; var i = Math.floor(Math.random() * 114), delay = 45, elapsed = 0; function tick(){ showSurah(SURAHS[i % 114]); i++; elapsed += delay; if (elapsed > 2100) { showSurah(SURAHS[target - 1]); spinning = false; return; } delay = 45 + (elapsed / 2100) * 170; setTimeout(tick, delay); } tick(); }
+function norm(s){ return s.toLowerCase().replace(/['\u2019]/g, '').replace(/-/g, ' ').replace(/\s+/g, ' ').trim(); }
+function findSurah(q){
+  q = q.trim(); if (!q) return 0;
+  var n = parseInt(q, 10); if (!isNaN(n) && n >= 1 && n <= 114 && String(n) === q.replace(/^0+/, '')) return n;
+  var k = norm(q).replace(/^surah /, '').replace(/^سورة /, '');
+  if (THEMES[k]) return THEMES[k];
+  for (var j = 0; j < 114; j++) { if (SURAHS[j][2] === q || SURAHS[j][2].replace(/^ال/, '') === q.replace(/^ال/, '')) return SURAHS[j][0]; }
+  var ks = k.replace(/^al /, '').replace(/^an /, '').replace(/^as /, '').replace(/^ash /, '').replace(/^at /, '').replace(/^az /, '').replace(/^adh /, '').replace(/^ar /, '');
+  for (var m = 0; m < 114; m++) { var nm = norm(SURAHS[m][1]).replace(/^al /, '').replace(/^an /, '').replace(/^as /, '').replace(/^ash /, '').replace(/^at /, '').replace(/^az /, '').replace(/^adh /, '').replace(/^ar /, '').replace(/^aal e /, ''); if (nm === ks || nm.replace(/ /g, '') === ks.replace(/ /g, '')) return SURAHS[m][0]; }
+  for (var p = 0; p < 114; p++) { if (norm(SURAHS[p][1]).indexOf(k) === 0) return SURAHS[p][0]; }
+  return 0;
+}
+function doSearch(){ var q = document.getElementById('q').value; var t = findSurah(q); if (t) spinTo(t); else vmsg.textContent = NOTFOUND; }
+var NOTFOUND = "جرّب اسم سورة، مثل مريم";
+document.getElementById('qbtn').addEventListener('click', doSearch);
+document.getElementById('q').addEventListener('keydown', function(e){ if (e.key === 'Enter') doSearch(); });
+document.querySelectorAll('.chip').forEach(function(c){ c.addEventListener('click', function(){ spinTo(THEMES[c.getAttribute('data-theme')]); }); });
 </script>
 </body>
 </html>
