@@ -297,7 +297,7 @@ document.getElementById('getform').addEventListener('submit', async function(e){
   try {
     var r = await fetch(SB_URL + '/rest/v1/site_interest', { method: 'POST', headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' }, body: JSON.stringify(body) });
     if (!r.ok) throw new Error('bad');
-    try { await emailjs.send('service_jtyfb4g', 'template_chy6bbv', { to_name: body.name, to_email: body.email }); } catch (e2) {}
+    try { await emailjs.send('service_led4r8s', 'template_chy6bbv', { to_name: body.name, to_email: body.email }); } catch (e2) {}
     document.getElementById('getform').style.display = 'none';
     document.getElementById('gf-alt').style.display = 'none';
     done.style.display = 'block';
