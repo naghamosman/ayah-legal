@@ -70,6 +70,14 @@ footer{background:var(--dark);color:#c7cec8;padding:42px 0}footer .wrap{display:
   .feature.glowcard { background:#090e0d; border-color:#2a3430; color:#fff; }
   .feature.glowcard p { color:#c7cec8; }
   .feature.glowcard .no { color:#d8a84e; }
+  .birth { position:relative; margin:6px 0 6px 10px; padding-left:44px; }
+  .birth:before { content:""; position:absolute; left:8px; top:12px; bottom:12px; width:2px; background:linear-gradient(rgba(216,168,78,.15), rgba(216,168,78,.75)); }
+  .beat { position:relative; padding:22px 0; opacity:0; transform:translateY(26px); transition:opacity .8s ease, transform .8s ease; }
+  .beat.on { opacity:1; transform:none; }
+  .beat .dot { position:absolute; left:-45px; top:32px; width:18px; height:18px; border-radius:50%; background:#222a26; border:2px solid #d8a84e; transition:all .6s ease; }
+  .beat.on .dot { background:#f3c96b; box-shadow:0 0 26px 9px rgba(243,201,107,.55); }
+  .beat p { font-family:"Plus Jakarta Sans"; font-size:clamp(20px,2.6vw,26px); font-weight:600; line-height:1.45; margin:0; max-width:640px; }
+  .beat .sig { margin-top:16px; }
   .langwrap { position:relative; flex:none; }
   .langbtn { background:none; border:1.5px solid #d8a84e; color:#fff; border-radius:999px; padding:7px 13px; font-size:13.5px; cursor:pointer; font-family:inherit; white-space:nowrap; }
   .langmenu { display:none; position:absolute; top:calc(100% + 8px); inset-inline-start:0; background:#0f1715; border:1px solid #2a3430; border-radius:14px; padding:6px; min-width:150px; z-index:90; box-shadow:0 10px 30px rgba(0,0,0,.35); }
@@ -146,11 +154,12 @@ document.querySelectorAll('#mpanel a').forEach(function(a){ a.addEventListener('
 </div></div></section>
 
 <section class="story" id="story"><div class="wrap">
-<div class="story-card"><div class="eyebrow">Why the glow was born</div>
-<p>I always wondered if people really believed me when I told them, “I pray for you.”</p>
-<p>When someone says, “I prayed for you”… I wondered where they were. That’s how the glow was born.</p>
-<p>What if you could hear that prayer at the same time? Muslim Glow. Keep your loved ones close.</p>
-<div class="sig">N.O.</div></div>
+<div class="eyebrow" style="margin-bottom:10px">Why the glow was born</div>
+<div class="birth">
+<div class="beat"><span class="dot"></span><p>I always wondered if people really believed me when I told them, “I pray for you.”</p></div>
+<div class="beat"><span class="dot"></span><p>When someone says, “I prayed for you”… I wondered where they were. That’s how the glow was born.</p></div>
+<div class="beat"><span class="dot"></span><p>What if you could hear that prayer at the same time? Muslim Glow. Keep your loved ones close.</p><div class="sig">N.O.</div></div>
+</div>
 </div></section>
 
 
@@ -188,5 +197,9 @@ document.querySelectorAll('#mpanel a').forEach(function(a){ a.addEventListener('
 </div>
 <div style="border-top:1px solid #2a3430;margin-top:28px;padding-top:18px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap"><span>© 2026 NO 20 LLC. All rights reserved.</span><span>Free · Zero ads · Keep the ones you love close</span></div>
 </div></footer>
+<script>
+var bio = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('on'); bio.unobserve(e.target); } }); }, { threshold: .35 });
+document.querySelectorAll('.beat').forEach(function(b){ bio.observe(b); });
+</script>
 </body>
 </html>
