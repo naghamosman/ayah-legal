@@ -186,8 +186,8 @@ document.querySelectorAll('#mpanel a').forEach(function(a){ a.addEventListener('
 <div class="stat"><strong>مفت</strong><span>کوئی اشتہار نہیں</span></div>
 <div class="stat"><strong data-count="174">174</strong><span>ممالک</span></div>
 <div class="stat"><strong data-count="0">0</strong><span>کیمرہ · ویڈیو · پیغام</span></div>
-<div class="stat"><strong>114</strong><span>قرآن میں سورتیں</span></div>
-<div class="stat"><strong>6,236</strong><span>قرآن میں آیات</span></div>
+<div class="stat"><strong data-count="114">114</strong><span>قرآن میں سورتیں</span></div>
+<div class="stat"><strong data-count="6236">6,236</strong><span>قرآن میں آیات</span></div>
 </div></div>
 
 <section class="vband"><div class="wrap"><div class="vlabel">قرآن میں تلاش کریں</div><div class="vsearch"><input id="q" type="text" placeholder="مریم" aria-label="قرآن میں تلاش کریں"><button id="qbtn" type="button">تلاش کریں</button></div><div class="vchips">موضوعات: <button class="chip" data-theme="patience">صبر</button> <button class="chip" data-theme="ease">آسانی</button> <button class="chip" data-theme="rest">سکون</button></div><div class="vdisplay"><div class="vnum" id="vnum">114</div><div class="var" id="vname" lang="ar" dir="rtl">قرآن</div><div class="ven" id="vsub">114 سورتیں</div></div><div class="vverse" id="vverse" lang="ar" dir="rtl"></div><div class="vven2" id="vven"></div><div class="vref" id="vref"></div><div class="vmsg" id="vmsg"></div></div></section>
@@ -247,7 +247,7 @@ document.querySelectorAll('.beat').forEach(function(b){ bio.observe(b); });
   var els = document.querySelectorAll('.stat strong[data-count]');
   function run(el){
     var target = parseFloat(el.getAttribute('data-count')), dec = parseInt(el.getAttribute('data-dec') || '0'), t0 = null;
-    function step(t){ if (!t0) t0 = t; var p = Math.min((t - t0) / 2800, 1); var e = 1 - Math.pow(1 - p, 3); el.textContent = (target * e).toFixed(dec); if (p < 1) requestAnimationFrame(step); }
+    function step(t){ if (!t0) t0 = t; var p = Math.min((t - t0) / 2800, 1); var e = 1 - Math.pow(1 - p, 3); el.textContent = target >= 1000 ? Math.round(target * e).toLocaleString('en-US') : (target * e).toFixed(dec); if (p < 1) requestAnimationFrame(step); }
     requestAnimationFrame(step);
   }
   var io = new IntersectionObserver(function(entries){ entries.forEach(function(en){ if (en.isIntersecting) { run(en.target); io.unobserve(en.target); } }); }, { threshold: 0.4 });
