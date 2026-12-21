@@ -70,6 +70,13 @@ footer{background:var(--dark);color:#c7cec8;padding:42px 0}footer .wrap{display:
   .feature.glowcard { background:#090e0d; border-color:#2a3430; color:#fff; }
   .feature.glowcard p { color:#c7cec8; }
   .feature.glowcard .no { color:#d8a84e; }
+  .langwrap { position:relative; flex:none; }
+  .langbtn { background:none; border:1.5px solid #d8a84e; color:#fff; border-radius:999px; padding:7px 13px; font-size:13.5px; cursor:pointer; font-family:inherit; white-space:nowrap; }
+  .langmenu { display:none; position:absolute; top:calc(100% + 8px); inset-inline-start:0; background:#0f1715; border:1px solid #2a3430; border-radius:14px; padding:6px; min-width:150px; z-index:90; box-shadow:0 10px 30px rgba(0,0,0,.35); }
+  .langmenu.open { display:block; }
+  .langmenu a { display:block; color:#fff; text-decoration:none; padding:9px 12px; border-radius:9px; font-size:14.5px; }
+  .langmenu a.cur { color:#d8a84e; }
+  @media (max-width: 760px) { .langbtn { padding:5px 9px; font-size:12.5px; } .brand { white-space:nowrap; } }
   .foot-grid { display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:28px; }
   @media (max-width: 760px) { .foot-grid { grid-template-columns:1fr; gap:30px; } }
   .feature.hasph { padding:0; overflow:hidden; }
@@ -90,7 +97,12 @@ footer{background:var(--dark);color:#c7cec8;padding:42px 0}footer .wrap{display:
 </style>
 </head>
 <body>
-<nav><div class="wrap navin"><a class="brand" href="#"><i>✦</i>Muslim Glow</a><div class="links"><a href="contact.html">تواصل</a><a href="privacy.html">الخصوصية</a><a href="index.html">English</a><a class="get" href="https://apps.apple.com/app/muslim-glow-quran-prayer-times/id6842132852">Get the App</a></div><button class="hamb" id="hambBtn" aria-label="Menu"><span></span><span></span><span></span></button></div></nav>
+<nav><div class="wrap navin"><div class="langwrap"><button class="langbtn" id="langBtn">عربي ▾</button><div class="langmenu" id="langMenu"><a class="cur" href="#">العربية</a><a href="index.html">English</a></div></div><a class="brand" href="#"><i>✦</i>Muslim Glow</a><div class="links"><a href="contact.html">تواصل</a><a href="privacy.html">الخصوصية</a><a href="index.html">English</a><a class="get" href="https://apps.apple.com/app/muslim-glow-quran-prayer-times/id6842132852">Get the App</a></div><button class="hamb" id="hambBtn" aria-label="Menu"><span></span><span></span><span></span></button></div></nav>
+<script>
+document.getElementById('langBtn').addEventListener('click', function(e){ e.stopPropagation(); document.getElementById('langMenu').classList.toggle('open'); });
+document.addEventListener('click', function(){ document.getElementById('langMenu').classList.remove('open'); });
+</script>
+
 <div class="mpanel" id="mpanel">
 <a class="mlink" href="#how">كيف يعمل</a>
 <a class="mlink" href="#story">القصة</a>
