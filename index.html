@@ -94,14 +94,18 @@ main{border:none}
 @keyframes breathe{from{transform:scale(1);filter:brightness(1)}to{transform:scale(1.07);filter:brightness(1.13)}}
 @media (prefers-reduced-motion: reduce){.orb{animation:none}}
 .storyslides{max-width:540px;margin:0 auto}
-.sslides{display:grid}
-sslide{grid-area:1/1;opacity:0;transition:opacity .9s ease;pointer-events:none}
-sslide.on{opacity:1;pointer-events:auto}
+.sslides{display:grid;position:relative;z-index:0;background:#fffdf6;border:1px solid #e7dcc2;border-radius:18px;box-shadow:0 12px 30px rgba(120,90,20,.14);padding:30px 24px 26px;cursor:pointer}
+.sslides::before,.sslides::after{content:"";position:absolute;inset:0;border:1px solid #e7dcc2;border-radius:18px;z-index:-1}
+.sslides::before{transform:rotate(-2.4deg);background:#f8eed3}
+.sslides::after{transform:rotate(1.8deg);background:#fbf4df}
+sslide{grid-area:1/1;opacity:0;pointer-events:none}
+sslide.on{opacity:1;pointer-events:auto;animation:cardin .55s ease}
+@keyframes cardin{from{opacity:0;transform:translateX(30px) rotate(1.5deg)}to{opacity:1;transform:none}}
 sslide p{color:#3d372a;font-size:17px;line-height:1.8;text-align:center;margin:0}
 sdots{display:flex;gap:10px;justify-content:center;margin-top:16px}
 sdot{width:30px;height:30px;border-radius:50%;border:1.5px solid #b8a888;background:transparent;color:#6e6054;font-size:14px;cursor:pointer;font-family:inherit;padding:0}
 sdot.on{background:#26221a;color:#fdf6e9;border-color:#26221a}
-@media (prefers-reduced-motion: reduce){.sslide{transition:none}}
+@media (prefers-reduced-motion: reduce){.sslide.on{animation:none}}
 .story p{color:#3d372a;font-size:17.5px;line-height:1.7;max-width:540px;margin:0 auto 14px}
 .cardget{font-size:clamp(25px,6.6vw,32px);line-height:1.35}
 @media (max-width:560px){
@@ -190,12 +194,15 @@ sdot.on{background:#26221a;color:#fdf6e9;border-color:#26221a}
 <script>
 (function(){
   var box=document.getElementById('storySlides'); if(!box) return;
-  var slides=box.querySelectorAll('.sslide'), dots=box.querySelectorAll('.sdot'), i=0, timer=null;
-  function show(n){ slides[i].classList.remove('on'); dots[i].classList.remove('on'); i=(n+slides.length)%slides.length; slides[i].classList.add('on'); dots[i].classList.add('on'); }
+  var card=box.querySelector('.sslides');
+  var slides=box.querySelectorAll('.sslide'), dots=box.querySelectorAll('.sdot'), i=0, timer=null, x0=null, lastSwipe=0;
+  function show(n){ slides[i].classList.remove('on'); dots[i].classList.remove('on'); i=(n+slides.length)%slides.length; var s=slides[i]; s.classList.remove('on'); void s.offsetWidth; s.classList.add('on'); dots[i].classList.add('on'); }
   function stop(){ if(timer){ clearInterval(timer); timer=null; } }
-  function play(){ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; stop(); timer=setInterval(function(){ show(i+1); },5000); }
-  dots.forEach(function(d,k){ d.addEventListener('click',function(){ show(k); play(); }); });
-  box.addEventListener('pointerdown',stop);
+  function play(){ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; stop(); timer=setInterval(function(){ show(i+1); },6000); }
+  dots.forEach(function(d,k){ d.addEventListener('click',function(e){ e.stopPropagation(); show(k); play(); }); });
+  card.addEventListener('click',function(){ if(Date.now()-lastSwipe<400) return; show(i+1); play(); });
+  card.addEventListener('pointerdown',function(e){ x0=e.clientX; });
+  card.addEventListener('pointerup',function(e){ if(x0===null) return; var dx=e.clientX-x0; x0=null; if(dx<-40){ lastSwipe=Date.now(); show(i+1); play(); } else if(dx>40){ lastSwipe=Date.now(); show(i-1); play(); } });
   play();
 })();
 </script>
