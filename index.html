@@ -70,6 +70,8 @@ footer{background:var(--dark);color:#c7cec8;padding:42px 0}footer .wrap{display:
   .feature.glowcard { background:#090e0d; border-color:#2a3430; color:#fff; }
   .feature.glowcard p { color:#c7cec8; }
   .feature.glowcard .no { color:#d8a84e; }
+  .foot-grid { display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:28px; }
+  @media (max-width: 760px) { .foot-grid { grid-template-columns:1fr; gap:30px; } }
   .feature.hasph { padding:0; overflow:hidden; }
   .feature.hasph img.ph { height:230px; border-radius:0; margin:0; }
   .feature .finner { padding:24px 26px 28px; }
@@ -156,7 +158,7 @@ document.querySelectorAll('#mpanel a').forEach(function(a){ a.addEventListener('
 <section class="cta"><div class="wrap"><div class="eyebrow">Free · No ads</div><h2>Keep the ones you love close</h2><p>Muslim Glow is made by NO 20 LLC in New York, for Muslims living far from the people they love.</p><a class="btn" href="https://apps.apple.com/app/muslim-glow-quran-prayer-times/id6842132852">Get Muslim Glow</a></div></section>
 
 <footer><div class="wrap" style="display:block">
-<div style="display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px;flex-wrap:wrap">
+<div class="foot-grid">
 <div><div style="font-family:'Plus Jakarta Sans';font-weight:800;font-size:19px;color:#fff;margin-bottom:8px"><i style="color:#d8a84e;font-style:normal;margin-right:8px">✦</i>Muslim Glow</div>
 <div>Prayer times, Qibla, Quran and tasbeeh, and a glow that lets the ones you love feel your prayer the moment you make it.</div>
 <div style="margin-top:10px">muslimglow.app · Made by NO 20 LLC</div></div>
