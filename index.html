@@ -93,6 +93,15 @@ main{border:none}
 .orb{width:104px;height:104px;margin:4px auto 24px;border-radius:50%;background:radial-gradient(circle at 50% 42%, #fff3c4 0%, #ffd968 26%, #e8a91c 52%, rgba(232,169,28,.28) 74%, rgba(232,169,28,0) 78%);box-shadow:0 0 60px 18px rgba(232,169,28,.32);animation:breathe 4.2s ease-in-out infinite alternate}
 @keyframes breathe{from{transform:scale(1);filter:brightness(1)}to{transform:scale(1.07);filter:brightness(1.13)}}
 @media (prefers-reduced-motion: reduce){.orb{animation:none}}
+.storyslides{max-width:540px;margin:0 auto}
+.sslides{display:grid}
+sslide{grid-area:1/1;opacity:0;transition:opacity .9s ease;pointer-events:none}
+sslide.on{opacity:1;pointer-events:auto}
+sslide p{color:#3d372a;font-size:17px;line-height:1.8;text-align:center;margin:0}
+sdots{display:flex;gap:10px;justify-content:center;margin-top:16px}
+sdot{width:30px;height:30px;border-radius:50%;border:1.5px solid #b8a888;background:transparent;color:#6e6054;font-size:14px;cursor:pointer;font-family:inherit;padding:0}
+sdot.on{background:#26221a;color:#fdf6e9;border-color:#26221a}
+@media (prefers-reduced-motion: reduce){.sslide{transition:none}}
 .story p{color:#3d372a;font-size:17.5px;line-height:1.7;max-width:540px;margin:0 auto 14px}
 .cardget{font-size:clamp(25px,6.6vw,32px);line-height:1.35}
 @media (max-width:560px){
@@ -116,11 +125,18 @@ main{border:none}
   <div class="orb" aria-hidden="true"></div>
   <p class="cardline">Keep the ones you<br>love close</p>
   <div class="story">
-  <p>I always wondered if people really believed me when I told them, &lsquo;I pray for you.&rsquo;<br>
-  When someone says, &lsquo;I prayed for you&rsquo;&hellip; I wondered where they were.<br>
-  That&rsquo;s how the glow was born.<br>
-  What if you could hear that prayer at the same time?<br>
-  Muslim Glow. Keep your loved ones close.</p>
+  <div class="storyslides" id="storySlides">
+    <div class="sslides">
+      <div class="sslide on"><p>I always wondered if people really believed me when I told them, &lsquo;I pray for you.&rsquo;</p></div>
+      <div class="sslide"><p>When someone says, &lsquo;I prayed for you&rsquo;&hellip; I wondered where they were.<br>That&rsquo;s how the glow was born.</p></div>
+      <div class="sslide"><p>What if you could hear that prayer at the same time?<br>Muslim Glow. Keep your loved ones close.</p></div>
+    </div>
+    <div class="sdots">
+      <button class="sdot on" type="button" aria-label="Part 1">1</button>
+      <button class="sdot" type="button" aria-label="Part 2">2</button>
+      <button class="sdot" type="button" aria-label="Part 3">3</button>
+    </div>
+  </div>
   <p><strong>Nagham O</strong></p>
   </div>
   <p class="cardsub">Prayer times, Quran, and a Qibla compass — and a glow you can send to someone you love. Free, with no ads.</p>
@@ -170,5 +186,18 @@ main{border:none}
     <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="https://www.instagram.com/muslimglowapp/" target="_blank" rel="noopener">Instagram</a> · <a href="mailto:nagham@no20llc.com">nagham@no20llc.com</a>
   </footer>
 </main>
-<a class="lang-side" href="index-ar.html">عربي</a></body>
+<a class="lang-side" href="index-ar.html">عربي</a>
+<script>
+(function(){
+  var box=document.getElementById('storySlides'); if(!box) return;
+  var slides=box.querySelectorAll('.sslide'), dots=box.querySelectorAll('.sdot'), i=0, timer=null;
+  function show(n){ slides[i].classList.remove('on'); dots[i].classList.remove('on'); i=(n+slides.length)%slides.length; slides[i].classList.add('on'); dots[i].classList.add('on'); }
+  function stop(){ if(timer){ clearInterval(timer); timer=null; } }
+  function play(){ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; stop(); timer=setInterval(function(){ show(i+1); },5000); }
+  dots.forEach(function(d,k){ d.addEventListener('click',function(){ show(k); play(); }); });
+  box.addEventListener('pointerdown',stop);
+  play();
+})();
+</script>
+</body>
 </html>
