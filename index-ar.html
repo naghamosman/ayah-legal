@@ -228,7 +228,7 @@ document.querySelectorAll('.beat').forEach(function(b){ bio.observe(b); });
   var els = document.querySelectorAll('.stat strong[data-count]');
   function run(el){
     var target = parseFloat(el.getAttribute('data-count')), dec = parseInt(el.getAttribute('data-dec') || '0'), t0 = null;
-    function step(t){ if (!t0) t0 = t; var p = Math.min((t - t0) / 1300, 1); var e = 1 - Math.pow(1 - p, 3); el.textContent = (target * e).toFixed(dec); if (p < 1) requestAnimationFrame(step); }
+    function step(t){ if (!t0) t0 = t; var p = Math.min((t - t0) / 2800, 1); var e = 1 - Math.pow(1 - p, 3); el.textContent = (target * e).toFixed(dec); if (p < 1) requestAnimationFrame(step); }
     requestAnimationFrame(step);
   }
   var io = new IntersectionObserver(function(entries){ entries.forEach(function(en){ if (en.isIntersecting) { run(en.target); io.unobserve(en.target); } }); }, { threshold: 0.4 });
