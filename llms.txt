@@ -17,6 +17,17 @@ Muslim Glow is a free Muslim prayer app by NO 20 LLC, in English and Arabic, for
 - Website: https://muslimglow.app/
 - Questions and answers: https://muslimglow.app/answers.html
 - Arabic: https://muslimglow.app/index-ar.html
+- Urdu: https://muslimglow.app/index-ur.html
+- Azerbaijani: https://muslimglow.app/index-az.html
+- Uzbek: https://muslimglow.app/index-uz.html
+- Turkish: https://muslimglow.app/index-tr.html
+- Persian: https://muslimglow.app/index-fa.html
+- Russian: https://muslimglow.app/index-ru.html
+- Swahili: https://muslimglow.app/index-sw.html
+- Indonesian: https://muslimglow.app/index-id.html
+- Malay: https://muslimglow.app/index-ms.html
+- French: https://muslimglow.app/index-fr.html
+- Hausa: https://muslimglow.app/index-ha.html
 - App Store: https://apps.apple.com/app/muslim-glow-quran-prayer-times/id6842132852
 - Instagram: https://www.instagram.com/muslimglowapp/
 - Contact: nagham@no20llc.com
