@@ -335,5 +335,23 @@ document.getElementById('q').addEventListener('keydown', function(e){ if (e.key 
 document.querySelectorAll('.chip').forEach(function(c){ c.addEventListener('click', function(){ spinTo(THEMES[c.getAttribute('data-theme')]); }); });
 </script>
 <script>try{document.getElementById('hijri').textContent=new Intl.DateTimeFormat('tr',{day:'numeric',month:'long',year:'numeric',calendar:'islamic-umalqura'}).format(new Date());}catch(e){}</script>
+<style id="mg-copy-protect">body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}input,textarea{-webkit-user-select:text;-moz-user-select:text;-ms-user-select:text;user-select:text}img{-webkit-user-drag:none}</style>
+<script>
+/* Copy protection: no right-click, copy, cut or image dragging outside form fields. */
+(function(){
+  function inField(e){var t=e.target;return !!t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable);}
+  document.addEventListener('contextmenu',function(e){if(!inField(e))e.preventDefault();});
+  document.addEventListener('copy',function(e){if(!inField(e))e.preventDefault();});
+  document.addEventListener('cut',function(e){if(!inField(e))e.preventDefault();});
+  document.addEventListener('dragstart',function(e){if(e.target&&e.target.tagName==='IMG')e.preventDefault();});
+  document.addEventListener('keydown',function(e){
+    if(inField(e))return;
+    if(e.key==='F12'){e.preventDefault();return;}
+    var k=(e.key||'').toLowerCase();
+    if((e.ctrlKey||e.metaKey)&&e.shiftKey&&(k==='i'||k==='j'||k==='c')){e.preventDefault();return;}
+    if((e.ctrlKey||e.metaKey)&&(k==='u'||k==='s')){e.preventDefault();}
+  });
+})();
+</script>
 </body>
 </html>
